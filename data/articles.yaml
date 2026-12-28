@@ -1,0 +1,54 @@
+- date: "2026-12-23"
+  venue: "Zenn"
+  title: "GP2040-CEのOLEDにGIFアニメーションを表示しよう！（OSSの話もあるよ）"
+  url: "https://zenn.dev/waaaaall/articles/59b2d3c1983b00"
+
+- date: "2025-12-15"
+  venue: "Zenn"
+  title: "形骸化したVCR運用を立て直し、実データでも安全なテストを実現する"
+  url: "https://zenn.dev/waaaaall/articles/681158e5e0b66c"
+
+- date: "2024-12-10"
+  venue: "note"
+  title: "アップデートを楽しむ文化を作る「Ruby/Railsアップデート読み合わせ会」を始めました"
+  url: "https://note.com/waaaaall/n/n78c9a72362c8"
+
+- date: "2024-04-22"
+  venue: "note"
+  title: "変革の火を灯す、CAMPFIREのスクラム旅行"
+  url: "https://note.com/waaaaall/n/nd93c6b56edd7"
+
+- date: "2023-12-31"
+  venue: "note"
+  title: "スクラムチームからタスクフォースというアプローチ"
+  url: "https://note.com/waaaaall/n/n66c4d8ec08c1"
+
+- date: "2021-12-12"
+  venue: "Zenn"
+  title: "Spotifyで再生回数が1番多かった曲を共有する"
+  url: "https://zenn.dev/waaaaall/articles/f3dd2c82c9def8"
+
+- date: "2020-07-17"
+  venue: "Qiita"
+  title: "Grudsomeでmetadataを設定すると TypeError: Cannot read property '$page' of undefined. が発生する"
+  url: "https://qiita.com/waaaaall/items/4c6d13e0b24e35dfbf7f"
+
+- date: "2020-07-08"
+  venue: "Qiita"
+  title: "Gridsome,WP REST APIでビルド時に401エラーが出る"
+  url: "https://qiita.com/waaaaall/items/f18607e3ec1f80586b68"
+
+- date: "2020-06-05"
+  venue: "Qiita"
+  title: "Twitter Direct Message APIでチャットボット実装するのに使用したドキュメント一覧"
+  url: "https://qiita.com/waaaaall/items/5772cc9b68bc8a835ac2"
+
+- date: "2019-09-18"
+  venue: "Qiita"
+  title: "GCPのVision APIを使って画像の文字認識(OCR)をやってみる"
+  url: "https://qiita.com/waaaaall/items/bc5b2e09ef76b2cae045"
+
+- date: "2019-07-01"
+  venue: "Qiita"
+  title: "PHPでTwitter APIのアクセストークンを取得する"
+  url: "https://qiita.com/waaaaall/items/40401e13be6ad468c2bd"
