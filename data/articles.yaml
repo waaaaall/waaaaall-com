@@ -27,28 +27,3 @@
   venue: "Zenn"
   title: "Spotifyで再生回数が1番多かった曲を共有する"
   url: "https://zenn.dev/waaaaall/articles/f3dd2c82c9def8"
-
-- date: "2020-07-17"
-  venue: "Qiita"
-  title: "Grudsomeでmetadataを設定すると TypeError: Cannot read property '$page' of undefined. が発生する"
-  url: "https://qiita.com/waaaaall/items/4c6d13e0b24e35dfbf7f"
-
-- date: "2020-07-08"
-  venue: "Qiita"
-  title: "Gridsome,WP REST APIでビルド時に401エラーが出る"
-  url: "https://qiita.com/waaaaall/items/f18607e3ec1f80586b68"
-
-- date: "2020-06-05"
-  venue: "Qiita"
-  title: "Twitter Direct Message APIでチャットボット実装するのに使用したドキュメント一覧"
-  url: "https://qiita.com/waaaaall/items/5772cc9b68bc8a835ac2"
-
-- date: "2019-09-18"
-  venue: "Qiita"
-  title: "GCPのVision APIを使って画像の文字認識(OCR)をやってみる"
-  url: "https://qiita.com/waaaaall/items/bc5b2e09ef76b2cae045"
-
-- date: "2019-07-01"
-  venue: "Qiita"
-  title: "PHPでTwitter APIのアクセストークンを取得する"
-  url: "https://qiita.com/waaaaall/items/40401e13be6ad468c2bd"
