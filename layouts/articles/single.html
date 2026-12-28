@@ -1,0 +1,49 @@
+{{ define "body" }}
+    <body class="page-articles">
+{{ end }}
+
+{{ define "main" }}
+    {{- $normalized := slice -}}
+    {{- range .Site.Data.articles -}}
+        {{- $t := time.AsTime .date -}}
+        {{- $normalized = $normalized | append (dict
+            "iso" ($t.Format "2006-01-02")
+            "year" ($t.Format "2006")
+            "md" ($t.Format "01-02")
+            "venue" .venue
+            "title" .title
+            "url" .url
+        ) -}}
+    {{- end -}}
+    {{- $sorted := sort $normalized "iso" "desc" -}}
+    {{- $years := slice -}}
+    {{- range $sorted -}}
+        {{- if not (in $years .year) -}}
+            {{- $years = $years | append .year -}}
+        {{- end -}}
+    {{- end -}}
+
+    <main class="articles-main">
+        <h1 class="articles-heading">{{ .Title }}</h1>
+        <div class="list-b">
+            {{- range $year := $years }}
+                <section class="list-b__group">
+                    <h2 class="list-b__year">{{ $year }}</h2>
+                    <ul class="list-b__items">
+                        {{- range where $sorted "year" $year }}
+                            <li class="list-b__item">
+                                <div class="list-b__body">
+                                    <a class="article-link list-b__title" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a>
+                                </div>
+                                <span class="list-b__meta">
+                                    <time datetime="{{ .iso }}">{{ .md }}</time>
+                                    <span class="list-b__venue">{{ .venue }}</span>
+                                </span>
+                            </li>
+                        {{- end }}
+                    </ul>
+                </section>
+            {{- end }}
+        </div>
+    </main>
+{{ end }}
