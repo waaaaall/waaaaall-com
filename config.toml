@@ -23,7 +23,7 @@ disableKinds = ["taxonomy", "taxonomyTerm"]
   enableSharingButtons = true
 
   # Metadata mostly used in document's head
-  description = "My new homepage or blog"
+  description = ""
   keywords = "homepage, blog"
   images = [""]
 
