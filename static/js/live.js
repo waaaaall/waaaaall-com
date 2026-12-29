@@ -97,7 +97,9 @@
 
   function buildEventListDetail(events, canonicalName, aliases, selectedYear) {
     const detail = document.createElement("div");
-    detail.className = "live-detail";
+    detail.className = selectedYear
+      ? "live-detail live-detail--year"
+      : "live-detail";
 
     const list = document.createElement("ul");
     events.forEach(function (event) {

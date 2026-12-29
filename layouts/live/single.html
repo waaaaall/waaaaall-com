@@ -13,19 +13,21 @@
 
     <main class="live-app" id="live-app">
         <div class="live-inner" id="live-root">
-            {{- range $year := $years }}
-                <section class="live-static-year">
-                    <h2 class="live-static-year__heading">{{ $year }}</h2>
-                    <ul class="live-static-year__list">
-                        {{- range where $events "y" $year }}
-                            <li class="live-static-year__item">
-                                <span class="live-static-year__date">{{ .m }}/{{ .d }}</span>
-                                <span class="live-static-year__title">{{ .t }}{{ with .v }} at {{ . }}{{ end }}</span>
-                            </li>
-                        {{- end }}
-                    </ul>
-                </section>
-            {{- end }}
+            <noscript>
+                {{- range $year := $years }}
+                    <section class="live-static-year">
+                        <h2 class="live-static-year__heading">{{ $year }}</h2>
+                        <ul class="live-static-year__list">
+                            {{- range where $events "y" $year }}
+                                <li class="live-static-year__item">
+                                    <span class="live-static-year__date">{{ .m }}/{{ .d }}</span>
+                                    <span class="live-static-year__title">{{ .t }}{{ with .v }} at {{ . }}{{ end }}</span>
+                                </li>
+                            {{- end }}
+                        </ul>
+                    </section>
+                {{- end }}
+            </noscript>
         </div>
     </main>
     <script id="live-data" type="application/json">{{ .Site.Data.live | jsonify | safeJS }}</script>

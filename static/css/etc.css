@@ -102,6 +102,8 @@
 .etc-card__desc {
   margin: 0;
   color: var(--etc-text);
+  word-break: auto-phrase;
+  text-wrap: pretty;
 }
 
 @media (max-width: 560px) {

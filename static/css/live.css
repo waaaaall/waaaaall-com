@@ -216,9 +216,13 @@
 
 .live-detail li {
   display: grid;
-  grid-template-columns: minmax(86px, max-content) minmax(0, 1fr);
+  grid-template-columns: 100px minmax(0, 1fr);
   gap: 0 12px;
   padding: 3px 0;
+}
+
+.live-detail--year li {
+  grid-template-columns: 52px minmax(0, 1fr);
 }
 
 .live-detail li > span:first-child {
@@ -248,7 +252,7 @@
   color: var(--live-emphasis);
 }
 
-.page-live .live-more {
+.page-live .live-app button.live-more {
   display: block;
   margin: 26px auto 8px;
   min-height: 48px;
@@ -258,8 +262,8 @@
   font-weight: 600;
 }
 
-.page-live .live-more:hover,
-.page-live .live-more[aria-expanded="true"] {
+.page-live .live-app button.live-more:hover,
+.page-live .live-app button.live-more[aria-expanded="true"] {
   background: var(--live-accent);
   color: var(--live-on-accent);
   border-color: var(--live-accent);
