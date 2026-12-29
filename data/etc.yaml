@@ -1,7 +1,7 @@
-- title: "YC2.5"
+- title: "yandel.city"
   description: "ファンアート"
   url: "https://yandel.city/"
-  image: "/images/etc/etc-yc.jpg"
+  image: "/images/etc/yandel-city.svg"
   external: true
 
 - title: "Live"
