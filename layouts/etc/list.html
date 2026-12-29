@@ -1,0 +1,22 @@
+{{ define "body" }}
+    <body class="page-etc">
+{{ end }}
+
+{{ define "main" }}
+    <main class="etc-main">
+        <ul class="etc-grid">
+            {{- range .Site.Data.etc }}
+                {{- $isExternal := or .external (hasPrefix .url "http") -}}
+                <li class="etc-grid__item">
+                    <a class="etc-card" href="{{ if $isExternal }}{{ .url }}{{ else }}{{ .url | relLangURL }}{{ end }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
+                        <img class="etc-card__thumb" src="{{ .image | relURL }}" alt="" width="1200" height="630">
+                        <div class="etc-card__body">
+                            <h2 class="etc-card__title">{{ .title }}</h2>
+                            <p class="etc-card__desc">{{ .description }}</p>
+                        </div>
+                    </a>
+                </li>
+            {{- end }}
+        </ul>
+    </main>
+{{ end }}

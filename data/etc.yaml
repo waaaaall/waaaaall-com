@@ -1,0 +1,11 @@
+- title: "yandel.city"
+  description: "ファンアート"
+  url: "https://yandel.city/"
+  image: "/images/etc/yandel-city.svg"
+  external: true
+
+- title: "Live"
+  description: "これまで行ったライブのまとめ"
+  url: "/etc/live/"
+  image: "/images/etc/live-og.svg"
+  external: false

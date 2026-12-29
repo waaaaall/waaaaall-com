@@ -1,0 +1,117 @@
+:root {
+  --etc-heading: #222222;
+  --etc-heading-hover: #000000;
+  --etc-text: #666666;
+  --etc-border: #dcdcdc;
+  --etc-accent: #fe5186;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --etc-heading: #d6d6de;
+    --etc-heading-hover: #ffffff;
+    --etc-text: #a9a9b3;
+    --etc-border: #4e4e57;
+  }
+}
+
+[data-theme="dark"] {
+  --etc-heading: #d6d6de;
+  --etc-heading-hover: #ffffff;
+  --etc-text: #a9a9b3;
+  --etc-border: #4e4e57;
+}
+
+[data-theme="light"] {
+  --etc-heading: #222222;
+  --etc-heading-hover: #000000;
+  --etc-text: #666666;
+  --etc-border: #dcdcdc;
+}
+
+.page-etc .content {
+  justify-content: flex-start;
+}
+
+.etc-main {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 20px 44px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+}
+
+.etc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.etc-grid__item {
+  min-width: 0;
+}
+
+.etc-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.etc-card:focus-visible {
+  outline: 2px solid var(--etc-accent);
+  outline-offset: 6px;
+}
+
+.etc-card__thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  border: 1px solid var(--etc-border);
+  border-radius: 4px;
+  transition: border-color 0.12s ease;
+}
+
+.etc-card:hover .etc-card__thumb,
+.etc-card:focus-visible .etc-card__thumb {
+  border-color: var(--etc-accent);
+}
+
+.etc-card__title {
+  display: block;
+  margin: 14px 0 2px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--etc-heading);
+  transition: color 0.12s ease;
+}
+
+.etc-card:hover .etc-card__title,
+.etc-card:focus-visible .etc-card__title {
+  color: var(--etc-heading-hover);
+}
+
+.etc-card__desc {
+  margin: 0;
+  color: var(--etc-text);
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+
+@media (max-width: 560px) {
+  .etc-main {
+    padding: 24px 16px 36px;
+  }
+
+  .etc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

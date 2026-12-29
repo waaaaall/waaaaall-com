@@ -1,0 +1,11 @@
+{{- if eq .Type "etc" }}
+<link rel="stylesheet" type="text/css" href="{{ "/css/etc.css" | relURL }}">
+{{- else if eq .Type "live" }}
+{{/* Theme head.html gates _internal/opengraph.html behind a series taxonomy, which this site disables. */}}
+{{ template "_internal/opengraph.html" . }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500..900&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+<link rel="stylesheet" type="text/css" href="{{ "/css/live.css" | relURL }}">
+<script src="{{ "/js/live.js" | relURL }}" defer></script>
+{{- end }}

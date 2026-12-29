@@ -1,0 +1,362 @@
+:root {
+  --live-ink: #222222;
+  --live-text: #666666;
+  --live-muted: #666666;
+  --live-emphasis: #000000;
+  --live-divider: #dcdcdc;
+  --live-detail-bg: #f2f2f2;
+  --live-detail-text: #222222;
+  --live-accent: #fe5186;
+  --live-on-accent: #1b1c1d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --live-ink: #d6d6de;
+    --live-text: #a9a9b3;
+    --live-muted: #8b8b96;
+    --live-emphasis: #ffffff;
+    --live-divider: #4e4e57;
+    --live-detail-bg: #1b1c1d;
+    --live-detail-text: #c2c2cc;
+  }
+}
+
+[data-theme="dark"] {
+  --live-ink: #d6d6de;
+  --live-text: #a9a9b3;
+  --live-muted: #8b8b96;
+  --live-emphasis: #ffffff;
+  --live-divider: #4e4e57;
+  --live-detail-bg: #1b1c1d;
+  --live-detail-text: #c2c2cc;
+}
+
+[data-theme="light"] {
+  --live-ink: #222222;
+  --live-text: #666666;
+  --live-muted: #666666;
+  --live-emphasis: #000000;
+  --live-divider: #dcdcdc;
+  --live-detail-bg: #f2f2f2;
+  --live-detail-text: #222222;
+}
+
+.page-live .content {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.live-app {
+  width: 100%;
+  padding: 14px 20px 40px;
+  color: var(--live-ink);
+  font-family: Inter, "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.live-inner {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  /* Scale poster typography against the 800px column so wide viewports do not overshoot. */
+  container-type: inline-size;
+}
+
+/* Override hello-friend-ng theme button defaults (including [data-theme] button). */
+.page-live .live-app button {
+  display: inline-block;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.page-live .live-app :focus-visible {
+  outline: 3px solid var(--live-accent);
+  outline-offset: 2px;
+}
+
+.live-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 20px;
+}
+
+.live-controls__group {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.page-live .live-controls__group button {
+  min-height: 44px;
+  padding: 4px 10px;
+  font-weight: 600;
+  color: var(--live-text);
+  border-bottom: 4px solid transparent;
+}
+
+.page-live .live-controls__group button:hover {
+  color: var(--live-emphasis);
+}
+
+.page-live .live-controls__group button[aria-pressed="true"] {
+  color: var(--live-emphasis);
+  border-bottom-color: var(--live-accent);
+}
+
+.live-summary {
+  display: flex;
+  gap: 4px 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 22px 0 14px;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--live-muted);
+}
+
+.live-summary p {
+  margin: 0;
+}
+
+.live-tier {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0 0.5em;
+  font-size: max(calc(14px + var(--r) * 18px), calc(var(--r) * 11.6cqi));
+}
+
+.live-tier[hidden] {
+  display: none;
+}
+
+.page-live .live-tier > button {
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  word-spacing: 0.12em;
+  padding: max(3px, 0.06em) 0;
+  min-height: 28px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.live-tier--one {
+  font-size: 13px;
+  gap: 0 14px;
+  padding-top: 12px;
+}
+
+.page-live .live-tier--one > button {
+  font-weight: 500;
+  color: var(--live-text);
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.live-tier sup {
+  font-size: max(11px, 0.26em);
+  font-weight: 800;
+  letter-spacing: 0;
+  margin-left: 0.25em;
+  vertical-align: baseline;
+  position: relative;
+  top: -0.9em;
+  line-height: 0;
+  color: var(--live-muted);
+}
+
+.live-tier--small sup {
+  top: -0.35em;
+}
+
+.page-live .live-tier > button:hover,
+.page-live .live-tier > button[aria-expanded="true"] {
+  background: var(--live-accent);
+  color: var(--live-on-accent);
+  box-shadow: 0 0 0 4px var(--live-accent);
+}
+
+.page-live .live-tier > button:hover sup,
+.page-live .live-tier > button[aria-expanded="true"] sup {
+  color: var(--live-on-accent);
+}
+
+.live-detail {
+  flex: 0 0 100%;
+  width: 100%;
+  background: var(--live-detail-bg);
+  color: var(--live-detail-text);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  padding: 14px 16px;
+  margin: 4px 0 12px;
+  text-align: left;
+}
+
+.live-detail ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.live-detail li {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 0 12px;
+  padding: 3px 0;
+}
+
+.live-detail--year li {
+  grid-template-columns: 52px minmax(0, 1fr);
+}
+
+.live-detail li > span:first-child {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.live-detail li > span:last-child {
+  overflow-wrap: anywhere;
+}
+
+.live-detail .live-lineup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+}
+
+.live-detail .live-lineup li {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.live-alias {
+  display: block;
+  font-weight: 800;
+  color: var(--live-emphasis);
+}
+
+.page-live .live-app button.live-more {
+  display: block;
+  margin: 26px auto 8px;
+  min-height: 48px;
+  padding: 8px 24px;
+  border: 1px solid var(--live-divider);
+  color: var(--live-text);
+  font-weight: 600;
+}
+
+.page-live .live-app button.live-more:hover,
+.page-live .live-app button.live-more[aria-expanded="true"] {
+  background: var(--live-accent);
+  color: var(--live-on-accent);
+  border-color: var(--live-accent);
+}
+
+.live-month {
+  display: block;
+  margin: 0;
+  padding: 26px 0 8px;
+  font-size: clamp(40px, 11cqi, 84px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: left;
+  color: var(--live-ink);
+}
+
+.live-event {
+  border-top: 1px dashed var(--live-divider);
+}
+
+.page-live .live-event > button,
+.live-event > p {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: start;
+  width: 100%;
+  margin: 0;
+  padding: 9px 0;
+  min-height: 44px;
+  text-align: left;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.page-live .live-event > button:hover,
+.page-live .live-event > button[aria-expanded="true"] {
+  color: var(--live-emphasis);
+}
+
+.live-event b {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.live-event .live-detail {
+  margin: 0 0 12px;
+}
+
+/* No-JS static fallback list */
+.live-static-year {
+  text-align: left;
+}
+
+.live-static-year__heading {
+  display: block;
+  margin: 0;
+  padding: 26px 0 8px;
+  font-size: clamp(32px, 8cqi, 56px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--live-ink);
+}
+
+.live-static-year__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.live-static-year__item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 0 12px;
+  padding: 8px 0;
+  border-top: 1px dashed var(--live-divider);
+  overflow-wrap: anywhere;
+}
+
+.live-static-year__date {
+  color: var(--live-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 480px) {
+  .live-app {
+    padding: 12px 14px 30px;
+  }
+
+  .page-live .live-controls__group button {
+    padding: 4px 7px;
+    font-size: 14px;
+  }
+}
