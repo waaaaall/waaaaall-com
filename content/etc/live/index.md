@@ -1,6 +1,6 @@
 ---
 title: "Live"
-description: "趣味で行っているライブを毎年まとめています。"
+description: "これまで行ったライブのまとめ"
 type: "live"
 logoText: "etc/live"
 images:
