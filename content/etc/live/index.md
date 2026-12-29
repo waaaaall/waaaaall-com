@@ -1,5 +1,5 @@
 ---
-title: "Live"
+title: "live log"
 description: "これまで行ったライブのまとめ"
 type: "live"
 logoText: "etc/live"

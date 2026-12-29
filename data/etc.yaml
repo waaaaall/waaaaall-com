@@ -4,7 +4,7 @@
   image: "/images/etc/yandel-city.svg"
   external: true
 
-- title: "Live"
+- title: "live log"
   description: "これまで行ったライブのまとめ"
   url: "/etc/live/"
   image: "/images/etc/live-og.svg"
