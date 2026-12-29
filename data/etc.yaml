@@ -1,0 +1,11 @@
+- title: "YC2.5"
+  description: "非公式のファンアートです。"
+  url: "https://yandel.city/"
+  image: "/images/etc/etc-yc.jpg"
+  external: true
+
+- title: "Live"
+  description: "趣味で行っているライブを毎年まとめています。"
+  url: "/etc/live/"
+  image: "/images/etc/live-og.svg"
+  external: false
