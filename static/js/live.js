@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const TABS = ["アーティスト", "会場", "イベント"];
+  const TABS = ["イベント", "アーティスト", "会場"];
   const COLLAPSE_ONCE_THRESHOLD = 60;
 
   function parseLiveData() {
@@ -28,8 +28,26 @@
       seen.add(event.y);
     });
     return Array.from(seen).sort(function (a, b) {
-      return a - b;
+      return b - a;
     });
+  }
+
+  function sortEventsByYearDesc(events) {
+    return events
+      .map(function (event, index) {
+        return { event: event, index: index };
+      })
+      .sort(function (a, b) {
+        return (
+          b.event.y - a.event.y ||
+          a.event.m - b.event.m ||
+          a.event.d - b.event.d ||
+          a.index - b.index
+        );
+      })
+      .map(function (entry) {
+        return entry.event;
+      });
   }
 
   function aggregateByPeriod(events, aliases, selectedYear) {
@@ -102,7 +120,7 @@
       : "live-detail";
 
     const list = document.createElement("ul");
-    events.forEach(function (event) {
+    sortEventsByYearDesc(events).forEach(function (event) {
       const item = document.createElement("li");
 
       const dateSpan = document.createElement("span");
@@ -263,7 +281,7 @@
   function renderEventList(container, events, selectedYear, root) {
     let previousMonth = "";
 
-    events.forEach(function (event) {
+    sortEventsByYearDesc(events).forEach(function (event) {
       const monthKey = event.y + "/" + event.m;
       if (monthKey !== previousMonth) {
         const heading = document.createElement("h2");
