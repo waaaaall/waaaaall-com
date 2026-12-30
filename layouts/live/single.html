@@ -4,14 +4,10 @@
 
 {{ define "main" }}
     {{- $indexed := slice -}}
-    {{- $years := slice -}}
     {{- range $idx, $event := .Site.Data.live.events -}}
         {{- $y := int $event.y -}}
-        {{- if not (in $years $y) -}}
-            {{- $years = $years | append $y -}}
-        {{- end -}}
         {{- $indexed = $indexed | append (dict
-            "key" (printf "%02d-%02d-%04d" (int $event.m) (int $event.d) $idx)
+            "key" (printf "%04d-%02d-%02d-%04d" $y (int $event.m) (int $event.d) $idx)
             "y" $y
             "m" $event.m
             "d" $event.d
@@ -19,8 +15,13 @@
             "v" $event.v
         ) -}}
     {{- end -}}
-    {{- $years = sort $years "value" "desc" -}}
-    {{- $sortedInYear := sort $indexed "key" "asc" -}}
+    {{- $sorted := sort $indexed "key" "desc" -}}
+    {{- $years := slice -}}
+    {{- range $sorted -}}
+        {{- if not (in $years .y) -}}
+            {{- $years = $years | append .y -}}
+        {{- end -}}
+    {{- end -}}
 
     <main class="live-app" id="live-app">
         <div class="live-inner" id="live-root">
@@ -29,7 +30,7 @@
                     <section class="live-static-year">
                         <h2 class="live-static-year__heading">{{ $year }}</h2>
                         <ul class="live-static-year__list">
-                            {{- range where $sortedInYear "y" $year }}
+                            {{- range where $sorted "y" $year }}
                                 <li class="live-static-year__item">
                                     <span class="live-static-year__date">{{ .m }}/{{ .d }}</span>
                                     <span class="live-static-year__title">{{ .t }}{{ with .v }} at {{ . }}{{ end }}</span>

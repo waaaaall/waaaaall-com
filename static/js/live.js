@@ -32,7 +32,7 @@
     });
   }
 
-  function sortEventsByYearDesc(events) {
+  function sortEventsNewestFirst(events) {
     return events
       .map(function (event, index) {
         return { event: event, index: index };
@@ -40,9 +40,9 @@
       .sort(function (a, b) {
         return (
           b.event.y - a.event.y ||
-          a.event.m - b.event.m ||
-          a.event.d - b.event.d ||
-          a.index - b.index
+          b.event.m - a.event.m ||
+          b.event.d - a.event.d ||
+          b.index - a.index
         );
       })
       .map(function (entry) {
@@ -120,7 +120,7 @@
       : "live-detail";
 
     const list = document.createElement("ul");
-    sortEventsByYearDesc(events).forEach(function (event) {
+    sortEventsNewestFirst(events).forEach(function (event) {
       const item = document.createElement("li");
 
       const dateSpan = document.createElement("span");
@@ -281,7 +281,7 @@
   function renderEventList(container, events, selectedYear, root) {
     let previousMonth = "";
 
-    sortEventsByYearDesc(events).forEach(function (event) {
+    sortEventsNewestFirst(events).forEach(function (event) {
       const monthKey = event.y + "/" + event.m;
       if (monthKey !== previousMonth) {
         const heading = document.createElement("h2");
